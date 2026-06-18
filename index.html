@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="个人生活记录与分享">
+  <title>芜未尘 · 个人主页</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-alt: #fafafa;
+      --bg-card: #ffffff;
+      --text: #1a1a1a;
+      --text-secondary: #6b6b6b;
+      --text-tertiary: #999999;
+      --border: #eaeaea;
+      --border-hover: #d4d4d4;
+      --accent: #8b5cf6;
+      --accent-soft: #f5f3ff;
+      --accent-glow: rgba(139, 92, 246, 0.08);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06);
+      --radius: 6px;
+      --radius-lg: 10px;
+      --transition: 0.2s ease;
+    }
+
+    .dark {
+      --bg: #0d0d0d;
+      --bg-alt: #141414;
+      --bg-card: #1a1a1a;
+      --text: #e8e8e8;
+      --text-secondary: #999999;
+      --text-tertiary: #6b6b6b;
+      --border: #262626;
+      --border-hover: #3a3a3a;
+      --accent-soft: #1e1b2e;
+      --accent-glow: rgba(139, 92, 246, 0.12);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background 0.3s ease, color 0.3s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Navigation ── */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s ease, border-color 0.3s ease;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-brand {
+      font-family: 'Noto Serif SC', serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Theme toggle */
+    .theme-toggle {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      width: 36px;
+      height: 36px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      transition: all var(--transition);
+      flex-shrink: 0;
+    }
+
+    .theme-toggle:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .theme-toggle svg {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.4s ease;
+    }
+
+    .theme-toggle .icon-sun { display: none; }
+    .theme-toggle .icon-moon { display: block; }
+    .dark .theme-toggle .icon-sun { display: block; }
+    .dark .theme-toggle .icon-moon { display: none; }
+
+    /* ── Sections ── */
+    .section {
+      padding: 100px 24px;
+    }
+
+    .section-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .section-inner.wide {
+      max-width: 1100px;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 48px;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 120px 24px 80px;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .hero-greeting {
+      font-size: 0.875rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 20px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 3.2rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+      margin-bottom: 24px;
+      letter-spacing: -0.03em;
+    }
+
+    .hero h1 .dot {
+      color: var(--accent);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      max-width: 480px;
+      margin: 0 auto 36px;
+    }
+
+    .hero-links {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 22px;
+      border-radius: 20px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all var(--transition);
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #7c3aed;
+      box-shadow: 0 4px 16px rgba(139, 92, 246, 0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* ── Card Grid ── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    /* ── Blog Card ── */
+    .blog-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      transition: all var(--transition);
+      text-decoration: none;
+      display: block;
+      color: inherit;
+    }
+
+    .blog-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .blog-card-date {
+      font-size: 0.8rem;
+      color: var(--text-tertiary);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .blog-card-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .blog-card-excerpt {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .blog-card-footer {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* ── Project Card ── */
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: all var(--transition);
+    }
+
+    .project-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .project-thumb {
+      height: 200px;
+      background: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-size: 2rem;
+      font-weight: 600;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-thumb::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, var(--accent-glow) 0%, transparent 60%);
+    }
+
+    .project-info {
+      padding: 24px;
+    }
+
+    .project-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .project-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* ── Video Card ── */
+    .video-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: all var(--transition);
+      text-decoration: none;
+      display: block;
+      color: inherit;
+    }
+
+    .video-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .video-thumb {
+      height: 200px;
+      background: #1a1a2e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .video-thumb img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .video-thumb .play-icon {
+      position: relative;
+      z-index: 1;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition);
+    }
+
+    .video-card:hover .play-icon {
+      background: var(--accent);
+      transform: scale(1.08);
+    }
+
+    .video-info {
+      padding: 20px 24px;
+    }
+
+    .video-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .video-duration {
+      font-size: 0.8rem;
+      color: var(--text-tertiary);
+    }
+
+    /* ── About ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--text-secondary);
+      line-height: 1.9;
+      margin-bottom: 20px;
+    }
+
+    .about-highlights {
+      list-style: none;
+    }
+
+    .about-highlights li {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    .about-highlights li:last-child {
+      border-bottom: none;
+    }
+
+    .highlight-num {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 36px;
+    }
+
+    .highlight-label {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      display: block;
+    }
+
+    .highlight-value {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 48px 24px;
+      text-align: center;
+    }
+
+    .footer-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: color var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: var(--text-tertiary);
+    }
+
+    /* ── Revel animation ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .section {
+        padding: 64px 20px;
+      }
+
+      .section-title {
+        font-size: 1.6rem;
+      }
+
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .nav-links a {
+        font-size: 0.8rem;
+      }
+
+      .nav-links {
+        gap: 14px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+
+      .nav-links .hide-mobile {
+        display: none;
+      }
+    }
+
+    /* ── Admin: floating edit button ── */
+    .admin-fab {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 200;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(139, 92, 246, 0.35);
+      transition: all 0.25s ease;
+      font-size: 1.2rem;
+    }
+    .admin-fab:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 24px rgba(139, 92, 246, 0.45);
+    }
+
+    /* ── Admin panel ── */
+    .admin-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .admin-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .admin-panel {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 301;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      border-radius: 16px 16px 0 0;
+      max-height: 78vh;
+      display: flex;
+      flex-direction: column;
+      transform: translateY(100%);
+      transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+      box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.12);
+    }
+    .admin-panel.open {
+      transform: translateY(0);
+    }
+
+    .admin-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .admin-header h3 {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .admin-close {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 1.4rem;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+    .admin-close:hover {
+      background: var(--bg-alt);
+      color: var(--text);
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      padding: 0 24px;
+    }
+    .admin-tab {
+      padding: 10px 18px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: none;
+      border: none;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+      margin-bottom: -1px;
+    }
+    .admin-tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .admin-tab:hover {
+      color: var(--text);
+    }
+
+    .admin-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px;
+    }
+
+    .admin-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .admin-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: var(--bg-alt);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      gap: 12px;
+    }
+    .admin-list .item-title {
+      flex: 1;
+      color: var(--text);
+      font-weight: 500;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .admin-list .item-meta {
+      font-size: 0.78rem;
+      color: var(--text-tertiary);
+      flex-shrink: 0;
+    }
+    .admin-delete {
+      background: none;
+      border: none;
+      color: var(--text-tertiary);
+      cursor: pointer;
+      font-size: 1.1rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+    .admin-delete:hover {
+      color: #ef4444;
+      background: rgba(239, 68, 68, 0.08);
+    }
+
+    .admin-add-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 16px;
+      border-radius: var(--radius);
+      font-size: 0.85rem;
+      font-weight: 500;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px dashed var(--accent);
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 12px;
+    }
+    .admin-add-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-style: solid;
+    }
+
+    .admin-footer {
+      padding: 12px 24px;
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+    }
+
+    .admin-export {
+      padding: 8px 16px;
+      border-radius: var(--radius);
+      font-size: 0.82rem;
+      font-weight: 500;
+      background: var(--bg-alt);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .admin-export:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* ── Modal form ── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 400;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      width: 90%;
+      max-width: 480px;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.2);
+    }
+    .modal h4 {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.05rem;
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-alt);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-family: inherit;
+      transition: border-color 0.2s;
+      resize: vertical;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .form-group textarea {
+      min-height: 80px;
+    }
+    .form-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 20px;
+    }
+    .form-actions button {
+      padding: 8px 18px;
+      border-radius: var(--radius);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-cancel {
+      background: var(--bg-alt);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+    .btn-cancel:hover {
+      background: var(--border);
+    }
+    .btn-save {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+    }
+    .btn-save:hover {
+      background: #7c3aed;
+    }
+
+    .btn-auto-fetch {
+      padding: 9px 14px;
+      border-radius: var(--radius);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .btn-auto-fetch:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-auto-fetch:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 768px) {
+      .admin-fab {
+        bottom: 20px;
+        right: 20px;
+        width: 44px;
+        height: 44px;
+      }
+      .modal {
+        width: 94%;
+        padding: 20px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <!-- ═══ Navigation ═══ -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-brand">芜未尘</a>
+      <ul class="nav-links">
+        <li><a href="#about">关于</a></li>
+        <li><a href="#blog">文章</a></li>
+        <li><a href="#works">作品</a></li>
+        <li><a href="#videos">视频</a></li>
+        <li>
+          <button class="theme-toggle" id="themeToggle" aria-label="切换暗色模式" title="切换暗色模式">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ═══ Hero ═══ -->
+    <section class="hero reveal">
+      <div class="hero-inner">
+        <p class="hero-greeting">Hi, 我是</p>
+        <h1>芜未尘<span class="dot">.</span></h1>
+        <p>
+          我是李赞臣。这里记录我生活中的每一个切片——从日常随拍到视频创作，从偶尔的文章到随手分享的一切。
+        </p>
+        <div class="hero-links">
+          <a href="#videos" class="btn btn-primary">看看视频</a>
+          <a href="https://space.bilibili.com/170670682" class="btn btn-outline" target="_blank" rel="noopener">Bilibili 主页</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ About ═══ -->
+    <section class="section reveal" id="about">
+      <div class="section-inner wide">
+        <p class="section-label">About</p>
+        <h2 class="section-title">关于我</h2>
+        <p class="section-desc" id="aboutBio">
+          我是李赞臣，网名芜未尘。<br>
+          这里是我在互联网上的一片自留地——没有算法，没有噪音，只有我想分享的一切。
+        </p>
+      </div>
+    </section>
+
+    <!-- ═══ Blog ═══ -->
+    <section class="section reveal" id="blog">
+      <div class="section-inner wide">
+        <p class="section-label">Writing</p>
+        <h2 class="section-title">文章</h2>
+        <p class="section-desc" id="blogDesc">暂无文章。</p>
+        <div class="card-grid" id="blogGrid"></div>
+      </div>
+    </section>
+
+    <!-- ═══ Works ═══ -->
+    <section class="section reveal" id="works">
+      <div class="section-inner wide">
+        <p class="section-label">Portfolio</p>
+        <h2 class="section-title">作品</h2>
+        <p class="section-desc" id="worksDesc">暂无作品。</p>
+        <div class="card-grid" id="worksGrid"></div>
+      </div>
+    </section>
+
+    <!-- ═══ Videos ═══ -->
+    <section class="section reveal" id="videos">
+      <div class="section-inner wide">
+        <p class="section-label">Videos</p>
+        <h2 class="section-title">视频</h2>
+        <p class="section-desc">在 Bilibili 上同步更新。</p>
+        <div class="card-grid" id="videosGrid"></div>
+      </div>
+    </section>    </section>
+  </main>
+
+  <!-- ═══ Footer ═══ -->
+  <footer class="footer reveal">
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="https://space.bilibili.com/170670682" target="_blank" rel="noopener">Bilibili</a>
+        <a href="#">Email</a>
+      </div>
+      <p class="footer-copy">&copy; 2026 芜未尘</p>
+    </div>
+  </footer>
+
+
+
+  <!-- ═══ Admin FAB ═══ -->
+  <button class="admin-fab" id="adminFab" title="编辑内容" aria-label="编辑内容">+</button>
+
+  <!-- ═══ Admin Panel ═══ -->
+  <div class="admin-overlay" id="adminOverlay"></div>
+  <div class="admin-panel" id="adminPanel">
+    <div class="admin-header">
+      <h3>内容管理</h3>
+      <button class="admin-close" id="adminClose">&times;</button>
+    </div>
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-tab="about">关于</button>
+      <button class="admin-tab" data-tab="articles">文章</button>
+      <button class="admin-tab" data-tab="works">作品</button>
+      <button class="admin-tab" data-tab="videos">视频</button>
+    </div>
+    <div class="admin-body" id="adminBody"></div>
+    <div class="admin-footer">
+      <button class="admin-export" id="adminExport">导出 HTML</button>
+    </div>
+  </div>
+
+  <!-- ═══ Modal Form ═══ -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modalContent"></div>
+  </div>
+
+
+  <script>
+    // ═══════════════════════════════════════
+    // DATA LAYER
+    // ═══════════════════════════════════════
+    const DEFAULT_DATA = {
+      about: {
+        bio: '我是李赞臣，网名芜未尘。这里是我在互联网上的一片自留地——没有算法，没有噪音，只有我想分享的一切。'
+      },
+      articles: [],
+      works: [],
+      videos: [
+        {
+          title: '我是进入，我李赞臣 B 站了！',
+          duration: '1:17',
+          cover: 'https://i1.hdslb.com/bfs/archive/729bb396450f731fd0757e19a32e916bc05eac26.jpg',
+          link: 'https://www.bilibili.com/video/BV1nrER6BEkh'
+        }
+      ]
+    };
+
+    function loadData() {
+      const saved = localStorage.getItem('wuweichen_data');
+      if (saved) {
+        try { return JSON.parse(saved); } catch(e) {}
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function saveData(data) {
+      localStorage.setItem('wuweichen_data', JSON.stringify(data));
+    }
+
+    let siteData = loadData();
+
+    // ═══════════════════════════════════════
+    // RENDER FUNCTIONS
+    // ═══════════════════════════════════════
+    function renderAbout() {
+      const desc = document.getElementById('aboutBio');
+      if (!desc) return;
+      desc.innerHTML = (siteData.about && siteData.about.bio)
+        ? siteData.about.bio.replace(/\n/g, '<br>')
+        : '';
+    }
+
+    function renderArticles() {
+      const grid = document.getElementById('blogGrid');
+      const desc = document.getElementById('blogDesc');
+      if (!grid) return;
+      const items = siteData.articles;
+      if (items.length === 0) {
+        if (desc) desc.textContent = '暂无文章。';
+        grid.innerHTML = '';
+        return;
+      }
+      if (desc) desc.textContent = '关于技术、设计和生活的思考。';
+      grid.innerHTML = items.map((a, i) => `
+        <a href="${esc(a.link) || '#'}" class="blog-card" ${a.link ? 'target="_blank" rel="noopener"' : ''}>
+          <p class="blog-card-date">${esc(a.date) || ''}</p>
+          <h3 class="blog-card-title">${esc(a.title)}</h3>
+          <p class="blog-card-excerpt">${esc(a.excerpt) || ''}</p>
+          ${a.link ? '<span class="blog-card-footer">阅读 →</span>' : ''}
+        </a>
+      `).join('');
+    }
+
+    function renderWorks() {
+      const grid = document.getElementById('worksGrid');
+      const desc = document.getElementById('worksDesc');
+      if (!grid) return;
+      const items = siteData.works;
+      if (items.length === 0) {
+        if (desc) desc.textContent = '暂无作品。';
+        grid.innerHTML = '';
+        return;
+      }
+      if (desc) desc.textContent = '';
+      grid.innerHTML = items.map(w => {
+        const tags = (w.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('');
+        return `
+        <div class="project-card">
+          <div class="project-thumb">${esc(w.thumb) || '✦'}</div>
+          <div class="project-info">
+            <h3 class="project-title">${esc(w.title)}</h3>
+            <p class="project-desc">${esc(w.desc) || ''}</p>
+            <div class="project-tags">${tags}</div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function renderVideos() {
+      const grid = document.getElementById('videosGrid');
+      if (!grid) return;
+      const items = siteData.videos;
+      grid.innerHTML = items.map(v => `
+        <a href="${esc(v.link) || '#'}" class="video-card" target="_blank" rel="noopener">
+          <div class="video-thumb">
+            ${v.cover ? `<img src="${esc(v.cover)}" alt="" referrerpolicy="no-referrer">` : ''}
+            <div class="play-icon">
+              <svg width="18" height="20" viewBox="0 0 18 20" fill="white">
+                <path d="M0 0l18 10L0 20V0z"/>
+              </svg>
+            </div>
+          </div>
+          <div class="video-info">
+            <h3 class="video-title">${esc(v.title)}</h3>
+            <p class="video-duration">${esc(v.duration) || ''}</p>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    function renderAll() {
+      renderAbout();
+      renderArticles();
+      renderWorks();
+      renderVideos();
+    }
+
+    function esc(s) {
+      if (!s) return '';
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    // ═══════════════════════════════════════
+    // ADMIN PANEL
+    // ═══════════════════════════════════════
+    const adminFab = document.getElementById('adminFab');
+    const adminOverlay = document.getElementById('adminOverlay');
+    const adminPanel = document.getElementById('adminPanel');
+    const adminClose = document.getElementById('adminClose');
+    const adminBody = document.getElementById('adminBody');
+    const adminTabs = document.querySelectorAll('.admin-tab');
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalContent = document.getElementById('modalContent');
+    const adminExport = document.getElementById('adminExport');
+
+    let currentTab = 'about';
+    let editingType = '';
+    let editingIndex = -1;
+
+    function openPanel() {
+      adminOverlay.classList.add('open');
+      adminPanel.classList.add('open');
+      renderAdminList();
+    }
+
+    function closePanel() {
+      adminOverlay.classList.remove('open');
+      adminPanel.classList.remove('open');
+    }
+
+    adminFab.addEventListener('click', openPanel);
+    adminClose.addEventListener('click', closePanel);
+    adminOverlay.addEventListener('click', closePanel);
+
+    adminTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        adminTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        currentTab = tab.dataset.tab;
+        renderAdminList();
+      });
+    });
+
+    function renderAdminList() {
+      const items = siteData[currentTab] || [];
+      const labels = { about: '关于', articles: '文章', works: '作品', videos: '视频' };
+      let html = '<ul class="admin-list">';
+      if (currentTab === 'about') {
+        const bio = (siteData.about && siteData.about.bio) || '';
+        html += '<li><span class="item-title" style="white-space:normal;line-height:1.6;">' + esc(bio) + '</span></li>';
+        html += '</ul>';
+        html += '<button class="admin-add-btn" id="adminAddBtn">编辑关于</button>';
+      } else if (items.length === 0) {
+        html += '<li style="color:var(--text-tertiary);justify-content:center;">暂无' + labels[currentTab] + '</li>';
+        html += '</ul>';
+        html += `<button class="admin-add-btn" id="adminAddBtn">+ 添加${labels[currentTab]}</button>`;
+      } else {
+        items.forEach((item, i) => {
+          let meta = '';
+          if (currentTab === 'articles') meta = item.date || '';
+          if (currentTab === 'videos') meta = item.duration || '';
+          html += `<li>
+            <span class="item-title">${esc(item.title)}</span>
+            ${meta ? `<span class="item-meta">${esc(meta)}</span>` : ''}
+            <button class="admin-delete" data-index="${i}" title="删除">&times;</button>
+          </li>`;
+        });
+        html += '</ul>';
+        html += `<button class="admin-add-btn" id="adminAddBtn">+ 添加${labels[currentTab]}</button>`;
+      }
+      adminBody.innerHTML = html;
+
+      adminBody.querySelectorAll('.admin-delete').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const idx = parseInt(btn.dataset.index);
+          siteData[currentTab].splice(idx, 1);
+          saveData(siteData);
+          renderAll();
+          renderAdminList();
+        });
+      });
+
+      const addBtn = document.getElementById('adminAddBtn');
+      if (addBtn) {
+        addBtn.addEventListener('click', () => openForm(currentTab));
+      }
+    }
+
+    // ═══════════════════════════════════════
+    // MODAL FORM
+    // ═══════════════════════════════════════
+    function openForm(type) {
+      editingType = type;
+      editingIndex = -1;
+      const labels = { about: '编辑关于', articles: '添加文章', works: '添加作品', videos: '添加视频' };
+      let formHtml = `<h4>${labels[type]}</h4>`;
+
+      if (type === 'about') {
+        const bio = (siteData.about && siteData.about.bio) || '';
+        formHtml += `
+          <div class="form-group"><label>个人介绍</label><textarea id="fBio" placeholder="写一段关于你自己的话……">${esc(bio)}</textarea></div>`;
+      } else if (type === 'articles') {
+        formHtml += `
+          <div class="form-group"><label>日期</label><input type="text" id="fDate" placeholder="2026-06-19"></div>
+          <div class="form-group"><label>标题 *</label><input type="text" id="fTitle" placeholder="文章标题"></div>
+          <div class="form-group"><label>摘要</label><textarea id="fExcerpt" placeholder="文章摘要……"></textarea></div>
+          <div class="form-group"><label>链接（可选）</label><input type="url" id="fLink" placeholder="https://..."></div>`;
+      } else if (type === 'works') {
+        formHtml += `
+          <div class="form-group"><label>标题 *</label><input type="text" id="fTitle" placeholder="项目名称"></div>
+          <div class="form-group"><label>描述</label><textarea id="fDesc" placeholder="一句话描述……"></textarea></div>
+          <div class="form-group"><label>标签（逗号分隔）</label><input type="text" id="fTags" placeholder="React, 开源"></div>
+          <div class="form-group"><label>缩略图符号</label><input type="text" id="fThumb" placeholder="✦" maxlength="2"></div>
+          <div class="form-group"><label>链接（可选）</label><input type="url" id="fLink" placeholder="https://..."></div>`;
+      } else if (type === 'videos') {
+        formHtml += `
+          <div class="form-group"><label>链接 *</label><div style="display:flex;gap:8px;"><input type="url" id="fLink" placeholder="粘贴 B 站链接（支持 b23.tv 短链或 BV 链接）" style="flex:1;"><button type="button" class="btn-auto-fetch" id="btnAutoFetch">自动获取</button></div><span style="font-size:0.75rem;color:var(--text-tertiary);margin-top:4px;display:inline-block;">支持 bilibili.com/video/BV... 或 b23.tv 短链接</span></div>
+          <div class="form-group"><label>标题 *</label><input type="text" id="fTitle" placeholder="自动获取后填入"></div>
+          <div class="form-group"><label>时长</label><input type="text" id="fDuration" placeholder="自动获取后填入"></div>
+          <div class="form-group"><label>封面图 URL</label><input type="url" id="fCover" placeholder="自动获取后填入"></div>`;
+      }
+
+      formHtml += `
+        <div class="form-actions">
+          <button class="btn-cancel" id="btnCancel">取消</button>
+          <button class="btn-save" id="btnSave">保存</button>
+        </div>`;
+
+      modalContent.innerHTML = formHtml;
+      modalOverlay.classList.add('open');
+
+      document.getElementById('btnCancel').addEventListener('click', closeForm);
+      document.getElementById('btnSave').addEventListener('click', saveForm);
+      modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) closeForm(); });
+      const autoFetchBtn = document.getElementById('btnAutoFetch');
+      if (autoFetchBtn) autoFetchBtn.addEventListener('click', autoFetchVideo);
+    }
+
+    // Auto-fetch Bilibili video info
+    async function autoFetchVideo() {
+      const linkInput = document.getElementById('fLink');
+      const titleInput = document.getElementById('fTitle');
+      const durationInput = document.getElementById('fDuration');
+      const coverInput = document.getElementById('fCover');
+      const btn = document.getElementById('btnAutoFetch');
+      if (!linkInput) return;
+
+      const rawUrl = linkInput.value.trim();
+      if (!rawUrl) return alert('请先粘贴 B 站链接');
+
+      let bv = null;
+
+      // Extract BV from full URL
+      const bvMatch = rawUrl.match(/BV[a-zA-Z0-9]+/);
+      if (bvMatch) {
+        bv = bvMatch[0];
+      }
+
+      // If b23.tv short link, resolve via CORS proxy
+      if (!bv && rawUrl.includes('b23.tv')) {
+        btn.textContent = '解析短链...';
+        btn.disabled = true;
+        try {
+          const proxyUrl = `https://corsproxy.io/?url=${encodeURIComponent(rawUrl)}`;
+          const resp = await fetch(proxyUrl);
+          const html = await resp.text();
+          // Extract BV from the redirect JS or HTML
+          const bvMatch2 = html.match(/BV[a-zA-Z0-9]+/);
+          if (bvMatch2) {
+            bv = bvMatch2[0];
+            // Also try to get the full redirect URL for the link field
+            const urlMatch = html.match(/https:\/\/www\.bilibili\.com\/video\/BV[a-zA-Z0-9]+/);
+            if (urlMatch) {
+              linkInput.value = urlMatch[0].replace(/\\/g, '');
+            }
+          }
+        } catch (e) {
+          console.log('b23.tv resolution failed:', e);
+        }
+      }
+
+      if (!bv) {
+        btn.textContent = '自动获取';
+        btn.disabled = false;
+        return alert('未能解析 BV 号。\n\n短链接解析依赖第三方代理，可能不稳定。建议在 B 站视频页直接复制地址栏完整链接（bilibili.com/video/BV...）再粘贴。');
+      }
+
+      btn.textContent = '获取信息...';
+      btn.disabled = true;
+
+      // Helper to call API
+      const callApi = async (url) => {
+        const resp = await fetch(url);
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        const data = await resp.json();
+        if (data.code !== 0) throw new Error(data.message || 'Bilibili API 返回错误');
+        return data.data;
+      };
+
+      try {
+        let video;
+        const apiUrl = `https://api.bilibili.com/x/web-interface/view?bvid=${bv}`;
+
+        // Strategy: local proxy → direct → corsproxy.io
+        const localProxyUrl = `/api/bilibili/x/web-interface/view?bvid=${bv}`;
+        const sources = [
+          { name: 'local', url: localProxyUrl },
+          { name: 'direct', url: apiUrl },
+          { name: 'corsproxy', url: `https://corsproxy.io/?url=${encodeURIComponent(apiUrl)}` }
+        ];
+
+        let lastErr;
+        for (const src of sources) {
+          try {
+            video = await callApi(src.url);
+            console.log('API success via', src.name);
+            break;
+          } catch (e) {
+            lastErr = e;
+            console.log('API failed via', src.name, e.message);
+          }
+        }
+        if (!video) throw lastErr || new Error('All sources failed');
+
+        // Fill all fields
+        titleInput.value = video.title || '';
+
+        const dur = video.duration || 0;
+        const mins = Math.floor(dur / 60);
+        const secs = dur % 60;
+        durationInput.value = `${mins}:${String(secs).padStart(2, '0')}`;
+
+        // Handle cover URL (support http, https, and protocol-relative)
+        let pic = video.pic || '';
+        if (pic.startsWith('//')) pic = 'https:' + pic;
+        else if (pic.startsWith('http:')) pic = pic.replace('http:', 'https:');
+        coverInput.value = pic;
+
+        // Also update the link field with the canonical URL
+        linkInput.value = `https://www.bilibili.com/video/${bv}/`;
+
+        // Flash fields green to show they were filled
+        [titleInput, durationInput, coverInput, linkInput].forEach(el => {
+          el.style.transition = 'border-color 0.3s, background 0.3s';
+          el.style.borderColor = '#22c55e';
+          el.style.background = 'rgba(34, 197, 94, 0.05)';
+          setTimeout(() => {
+            el.style.borderColor = '';
+            el.style.background = '';
+          }, 2000);
+        });
+
+        btn.textContent = '已获取 ✓';
+        btn.style.background = '#22c55e';
+        btn.style.color = '#fff';
+        setTimeout(() => {
+          btn.textContent = '自动获取';
+          btn.style.background = '';
+          btn.style.color = '';
+          btn.disabled = false;
+        }, 2000);
+      } catch (e) {
+        btn.textContent = '自动获取';
+        btn.disabled = false;
+        alert('获取失败：' + e.message + '\n\n可尝试：\n1. 确认链接是完整的 bilibili.com/video/BV... 格式\n2. 代理服务可能暂时不可用，请稍后重试\n3. 手动填写标题、时长和封面');
+      }
+    }
+
+    function closeForm() {
+      modalOverlay.classList.remove('open');
+    }
+
+    function saveForm() {
+      const type = editingType;
+      if (type === 'about') {
+        siteData.about = siteData.about || {};
+        siteData.about.bio = document.getElementById('fBio')?.value.trim() || '';
+      } else if (type === 'articles') {
+        const title = document.getElementById('fTitle')?.value.trim();
+        if (!title) return alert('请填写标题');
+        siteData.articles.push({
+          date: document.getElementById('fDate')?.value.trim() || '',
+          title: title,
+          excerpt: document.getElementById('fExcerpt')?.value.trim() || '',
+          link: document.getElementById('fLink')?.value.trim() || ''
+        });
+      } else if (type === 'works') {
+        const title = document.getElementById('fTitle')?.value.trim();
+        if (!title) return alert('请填写标题');
+        const tagsStr = document.getElementById('fTags')?.value.trim() || '';
+        siteData.works.push({
+          title: title,
+          desc: document.getElementById('fDesc')?.value.trim() || '',
+          tags: tagsStr ? tagsStr.split(',').map(t => t.trim()).filter(Boolean) : [],
+          thumb: document.getElementById('fThumb')?.value.trim() || '✦',
+          link: document.getElementById('fLink')?.value.trim() || ''
+        });
+      } else if (type === 'videos') {
+        const title = document.getElementById('fTitle')?.value.trim();
+        const link = document.getElementById('fLink')?.value.trim();
+        if (!title) return alert('请填写标题');
+        if (!link) return alert('请填写链接');
+        siteData.videos.push({
+          title: title,
+          duration: document.getElementById('fDuration')?.value.trim() || '',
+          cover: document.getElementById('fCover')?.value.trim() || '',
+          link: link
+        });
+      }
+      saveData(siteData);
+      closeForm();
+      renderAll();
+      renderAdminList();
+    }
+
+    // ═══════════════════════════════════════
+    // EXPORT
+    // ═══════════════════════════════════════
+    adminExport.addEventListener('click', () => {
+      const htmlClone = document.documentElement.outerHTML;
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(htmlClone, 'text/html');
+
+      const toRemove = doc.querySelectorAll('.admin-fab, .admin-overlay, .admin-panel, .modal-overlay');
+      toRemove.forEach(el => el.remove());
+
+      const styleEl = doc.querySelector('style');
+      if (styleEl) {
+        let css = styleEl.textContent;
+        css = css.replace(/\/\* ── Admin:[\s\S]*?\*\/[\s\S]*?(?=\/\* ──|$)/g, '');
+        css = css.replace(/\/\* ── Modal form[\s\S]*$/, '');
+        styleEl.textContent = css;
+      }
+
+      const data = siteData;
+      // Export about
+      const aboutBio = doc.getElementById('aboutBio');
+      if (aboutBio && data.about && data.about.bio) {
+        aboutBio.innerHTML = data.about.bio.replace(/\n/g, '<br>');
+      }
+
+      ['blogGrid', 'worksGrid', 'videosGrid'].forEach(gridId => {
+        const grid = doc.getElementById(gridId);
+        if (!grid) return;
+        const type = gridId === 'blogGrid' ? 'articles' : gridId === 'worksGrid' ? 'works' : 'videos';
+        const items = data[type] || [];
+        let inner = '';
+        if (type === 'articles') {
+          inner = items.map(a => `
+          <a href="${esc(a.link) || '#'}" class="blog-card" ${a.link ? 'target="_blank" rel="noopener"' : ''}>
+            <p class="blog-card-date">${esc(a.date) || ''}</p>
+            <h3 class="blog-card-title">${esc(a.title)}</h3>
+            <p class="blog-card-excerpt">${esc(a.excerpt) || ''}</p>
+            ${a.link ? '<span class="blog-card-footer">阅读 →</span>' : ''}
+          </a>`).join('');
+        } else if (type === 'works') {
+          inner = items.map(w => {
+            const tags = (w.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('');
+            return `
+          <div class="project-card">
+            <div class="project-thumb">${esc(w.thumb) || '✦'}</div>
+            <div class="project-info">
+              <h3 class="project-title">${esc(w.title)}</h3>
+              <p class="project-desc">${esc(w.desc) || ''}</p>
+              <div class="project-tags">${tags}</div>
+            </div>
+          </div>`;
+          }).join('');
+        } else if (type === 'videos') {
+          inner = items.map(v => `
+          <a href="${esc(v.link) || '#'}" class="video-card" target="_blank" rel="noopener">
+            <div class="video-thumb">
+              ${v.cover ? `<img src="${esc(v.cover)}" alt="" referrerpolicy="no-referrer">` : ''}
+              <div class="play-icon">
+                <svg width="18" height="20" viewBox="0 0 18 20" fill="white"><path d="M0 0l18 10L0 20V0z"/></svg>
+              </div>
+            </div>
+            <div class="video-info">
+              <h3 class="video-title">${esc(v.title)}</h3>
+              <p class="video-duration">${esc(v.duration) || ''}</p>
+            </div>
+          </a>`).join('');
+        }
+        grid.innerHTML = inner;
+      });
+
+      const scripts = doc.querySelectorAll('script');
+      scripts.forEach(s => {
+        if (s.textContent.includes('DATA LAYER')) {
+          s.textContent = `
+    const html = document.documentElement;
+    const toggle = document.getElementById('themeToggle');
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') {
+      html.classList.add('dark');
+      themeMeta.setAttribute('content', '#0d0d0d');
+    }
+    toggle.addEventListener('click', () => {
+      html.classList.toggle('dark');
+      const isDark = html.classList.contains('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      themeMeta.setAttribute('content', isDark ? '#0d0d0d' : '#ffffff');
+    });
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    `;
+        }
+      });
+
+      const blob = new Blob(['<!DOCTYPE html>\n' + doc.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // ═══════════════════════════════════════
+    // THEME TOGGLE
+    // ═══════════════════════════════════════
+    const html = document.documentElement;
+    const toggle = document.getElementById('themeToggle');
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') {
+      html.classList.add('dark');
+      themeMeta.setAttribute('content', '#0d0d0d');
+    }
+
+    toggle.addEventListener('click', () => {
+      html.classList.toggle('dark');
+      const isDark = html.classList.contains('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      themeMeta.setAttribute('content', isDark ? '#0d0d0d' : '#ffffff');
+    });
+
+    // ═══════════════════════════════════════
+    // SCROLL REVEAL
+    // ═══════════════════════════════════════
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    // ═══════════════════════════════════════
+    // INIT
+    // ═══════════════════════════════════════
+    renderAll();
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
