@@ -1430,9 +1430,11 @@
         let video;
         const apiUrl = `https://api.bilibili.com/x/web-interface/view?bvid=${bv}`;
 
-        // Strategy: local proxy → direct → corsproxy.io
+        // Strategy: Cloudflare Worker → local proxy → direct → corsproxy.io
+        const workerUrl = `https://tight-dew-6176.17872688706.workers.dev/x/web-interface/view?bvid=${bv}`;
         const localProxyUrl = `/api/bilibili/x/web-interface/view?bvid=${bv}`;
         const sources = [
+          { name: 'worker', url: workerUrl },
           { name: 'local', url: localProxyUrl },
           { name: 'direct', url: apiUrl },
           { name: 'corsproxy', url: `https://corsproxy.io/?url=${encodeURIComponent(apiUrl)}` }
