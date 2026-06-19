@@ -1417,13 +1417,19 @@
       btn.textContent = '获取信息...';
       btn.disabled = true;
 
-      // Helper to call API
-      const callApi = async (url) => {
-        const resp = await fetch(url);
-        if (!resp.ok) throw new Error('HTTP ' + resp.status);
-        const data = await resp.json();
-        if (data.code !== 0) throw new Error(data.message || 'Bilibili API 返回错误');
-        return data.data;
+      // Helper to call API with timeout
+      const callApi = async (url, timeoutMs = 12000) => {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          const resp = await fetch(url, { signal: controller.signal });
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          const data = await resp.json();
+          if (data.code !== 0) throw new Error(data.message || 'Bilibili API 返回错误');
+          return data.data;
+        } finally {
+          clearTimeout(timer);
+        }
       };
 
       try {
@@ -1443,6 +1449,7 @@
         let lastErr;
         for (const src of sources) {
           try {
+            btn.textContent = `尝试 ${src.name}...`;
             video = await callApi(src.url);
             console.log('API success via', src.name);
             break;
@@ -1451,7 +1458,7 @@
             console.log('API failed via', src.name, e.message);
           }
         }
-        if (!video) throw lastErr || new Error('All sources failed');
+        if (!video) throw lastErr || new Error('所有获取方式均失败');
 
         // Fill all fields
         titleInput.value = video.title || '';
